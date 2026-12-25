@@ -1,0 +1,602 @@
+/* ── Part-Time Coach Hiring & Assessment Section ── */
+.hire-section {
+  position: relative;
+  padding: 5.5rem 0 6rem;
+  scroll-margin-top: 115px;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 40%, #f8fafc 100%);
+  border-top: 1px solid #fde68a;
+  border-bottom: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.hire-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 15%, rgba(245, 158, 11, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 85%, rgba(15, 23, 42, 0.05), transparent 70%);
+  pointer-events: none;
+}
+
+.hire-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hire-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hire-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0f172a;
+  color: #fbbf24;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+}
+
+.hire-header h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.9rem;
+}
+
+.hire-header p {
+  max-width: 660px;
+  margin: 0 auto;
+  font-size: 1.04rem;
+  color: #475569;
+  line-height: 1.7;
+}
+
+.hire-perks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.hire-perk {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.25rem 1.2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hire-perk:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.hire-perk-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.hire-perk h4 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.hire-perk p {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Interactive Assessment Card */
+.hire-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.hire-progress-bar-wrap {
+  background: #0f172a;
+  padding: 1rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hire-stage-label {
+  font-family: "Outfit", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hire-step-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.hire-track {
+  width: 100%;
+  height: 5px;
+  background: #1e293b;
+}
+
+.hire-track-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hire-body {
+  padding: 2.5rem 2.25rem;
+}
+
+.hire-step-anim {
+  animation: hireFadeSlide 0.32s ease;
+}
+
+@keyframes hireFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hire-q-num {
+  display: inline-block;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.14);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+}
+
+.hire-q-title {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.28;
+  margin-bottom: 0.6rem;
+}
+
+.hire-empathy {
+  font-size: 0.94rem;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid #f59e0b;
+}
+
+.hire-input,
+.hire-select,
+.hire-textarea {
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  box-sizing: border-box;
+}
+
+.hire-input:focus,
+.hire-select:focus,
+.hire-textarea:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+  background: #ffffff;
+}
+
+.hire-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.hire-field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.4rem;
+}
+
+.hire-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.hire-chip {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hire-chip:hover {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.hire-chip.selected {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fbbf24;
+}
+
+.hire-rating-hint {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  display: none;
+}
+
+.hire-rating-hint.good {
+  display: block;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #166534;
+}
+
+.hire-rating-hint.warn {
+  display: block;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #92400e;
+}
+
+/* Chess Exam Layout */
+.hire-exam-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+}
+
+.hire-exam-grid.with-board {
+  grid-template-columns: 280px 1fr;
+  align-items: start;
+}
+
+.hire-board-box {
+  background: #0f172a;
+  border-radius: 16px;
+  padding: 0.85rem;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+  text-align: center;
+}
+
+.hire-board-caption {
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fbbf24;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 0.55rem;
+}
+
+.hire-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hire-opt-btn {
+  width: 100%;
+  text-align: left;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #0f172a;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.hire-opt-btn:hover {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  transform: translateX(3px);
+}
+
+.hire-opt-btn.selected {
+  border-color: #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+}
+
+.hire-opt-key {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-family: "Outfit", sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.hire-opt-btn.selected .hire-opt-key {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.hire-error {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Controls */
+.hire-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.hire-btn-back {
+  background: transparent;
+  border: 1.5px solid #cbd5e1;
+  color: #475569;
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.78rem 1.35rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hire-btn-back:hover {
+  border-color: #0f172a;
+  color: #0f172a;
+}
+
+.hire-btn-next {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: none;
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.88rem 1.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.hire-btn-next:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.45);
+}
+
+.hire-btn-next:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Result State */
+.hire-result-banner {
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.hire-result-banner.passed {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  border: 2px solid #f59e0b;
+}
+
+.hire-result-banner.failed {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+}
+
+.hire-score-pill {
+  display: inline-block;
+  padding: 0.38rem 1rem;
+  border-radius: 999px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.hire-result-banner.passed .hire-score-pill {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.hire-result-banner.failed .hire-score-pill {
+  background: rgba(245, 158, 11, 0.14);
+  color: #92400e;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.hire-result-banner h3 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 900;
+  margin-bottom: 0.7rem;
+}
+
+.hire-result-banner.passed h3 {
+  color: #ffffff;
+}
+
+.hire-result-banner p {
+  font-size: 0.98rem;
+  line-height: 1.68;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hire-result-banner.passed p {
+  color: #cbd5e1;
+}
+
+.hire-result-banner.failed p {
+  color: #475569;
+}
+
+.hire-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hire-review-item {
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.hire-review-item.ok {
+  border-left: 4px solid #22c55e;
+}
+
+.hire-review-item.bad {
+  border-left: 4px solid #ef4444;
+}
+
+.hire-coaches-banner {
+  margin-top: 2.5rem;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hire-coaches-banner h4 {
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.hire-coaches-banner p {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+@media (max-width: 780px) {
+  .hire-perks {
+    grid-template-columns: 1fr;
+  }
+  .hire-field-grid {
+    grid-template-columns: 1fr;
+  }
+  .hire-exam-grid.with-board {
+    grid-template-columns: 1fr;
+  }
+  .hire-board-box {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .hire-body {
+    padding: 1.75rem 1.25rem;
+  }
+}
