@@ -36,42 +36,45 @@ const EXAM_QUESTIONS = [
   },
   {
     id: 'q3',
-    badge: 'Rook Endgame Mastery · 3 of 5',
-    title: 'White to move in this classic Lucena position. What is the winning first move, and what is this method called?',
-    empathy: 'Black threatens endless vertical Rook checks once White\'s King steps off e8. How do you guide an aspiring tournament student to victory here?',
-    board: {
-      caption: 'White to Move · Ke8, Pawn e7, Rf1 vs Kg7, Ra2',
-      pieces: { e8: 'K', e7: 'P', f1: 'R', g7: 'k', a2: 'r' }
-    },
-    options: [
-      '1. Kd7 — "The Umbrella Shield"',
-      '1. Rf4! — "Building a Bridge"',
-      '1. Rg1+ — "Philidor\'s Cut-Off"',
-      '1. Rf8 — "Distant Triangulation"'
-    ],
-    correctIndex: 1,
-    explanation: '1. Rf4! places White\'s Rook on the 4th rank ("Building a Bridge"). White\'s King then steps out via d7–c6–c5 and shields itself from vertical Rook checks with Rc4.'
-  },
-  {
-    id: 'q4',
-    badge: 'Concrete Tactical Vision · 4 of 5',
-    title: 'White to move. Find the forced Mate in 3 sequence that traps the Black King:',
-    empathy: 'Walk through every forcing check carefully—check legal king escapes before locking your answer.',
+    badge: 'Tactical Combination · 3 of 5',
+    title: 'White to move. Find the forced Mate in 3 sequence (Anastasia\'s Mate):',
+    empathy: 'Classic tournament calculation: find the forcing Knight check that cuts off escape before opening the h-file.',
     board: {
       caption: 'White to Move · Forced Mate in 3',
       pieces: {
-        g1: 'K', b3: 'Q', f7: 'N', a2: 'P', b2: 'P', f2: 'P', g2: 'P', h2: 'P',
-        g8: 'k', e7: 'q', f8: 'r', b8: 'n', a7: 'p', b7: 'p', g7: 'p', h7: 'p'
+        g1: 'K', e3: 'Q', h4: 'R', f5: 'N', a2: 'P', b2: 'P', f2: 'P', g2: 'P', h2: 'P',
+        g8: 'k', b8: 'q', f8: 'r', a6: 'n', a7: 'p', b7: 'p', f7: 'p', g7: 'p', h7: 'p'
       }
     },
     options: [
-      '1. Ng5+ Kh8 2. Nf7+ Kg8 3. Nh6#',
-      '1. Nxd8+ Rf7 2. Qxf7+ Kh8 3. Qf8#',
-      '1. Nh6++ Kh8 2. Qg8+ Rxg8 3. Nf7#',
-      '1. Qxb7 Qd7 2. Nh6+ gxh6 3. Qxd7#'
+      '1. Rxh7+ Kxh7 2. Qh3+ Kg6 3. Qxh6+',
+      '1. Ne7+ Kh8 2. Rxh7+ Kxh7 3. Qh3#',
+      '1. Qg3 g6 2. Nh6+ Kh8 3. Qh4',
+      '1. Qh6 gxh6 2. Nxh6+ Kg7'
+    ],
+    correctIndex: 1,
+    explanation: '1. Ne7+ forces 1...Kh8 (as f7 and f8 are occupied). Then 2. Rxh7+! Kxh7 forces the King to h7, and 3. Qh3# seals Anastasia\'s Mate with the Knight guarding g8 and g6.'
+  },
+  {
+    id: 'q4',
+    badge: 'Overloading & Back-Rank · 4 of 5',
+    title: 'White to move. Avoid the back-rank trap and find the winning move:',
+    empathy: 'Black\'s Queen on d7 is defending both Rc8 and Nd5. Calculate carefully before grabbing material!',
+    board: {
+      caption: 'White to Move · Find the Winning Move',
+      pieces: {
+        g1: 'K', d3: 'Q', c1: 'R', g2: 'B', a2: 'P', b2: 'P', f2: 'P', h2: 'P',
+        g8: 'k', d7: 'q', c8: 'r', d5: 'n', a7: 'p', b7: 'p', f7: 'p', g7: 'p', h7: 'p'
+      }
+    },
+    options: [
+      '1. Bxd5? — immediately winning the Knight',
+      '1. Qxd5? — trading Queens and Knights favorably',
+      '1. Rxc8+! — deflecting the overloaded Queen before taking on d5',
+      '1. Qh7+ — forcing the Black King out into the open'
     ],
     correctIndex: 2,
-    explanation: '1. Nh6++ is a double check (by Knight and Queen on b3), forcing 1...Kh8. Then 2. Qg8+! attracts the Rook onto g8 (2...Rxg8, as Nxg8/Kxg8 is illegal), culminating in 3. Nf7# Smothered Mate (Philidor\'s Legacy).'
+    explanation: '1. Bxd5?? blunders into 1...Rxc1+! winning White\'s Rook/game, and 1. Qxd5?? simply drops the Queen. Playing 1. Rxc8+! forces 1...Qxc8 (deflecting the overloaded Queen off d5), after which 2. Bxd5 wins a full Knight cleanly.'
   },
   {
     id: 'q5',
@@ -89,10 +92,62 @@ const EXAM_QUESTIONS = [
   }
 ];
 
-const PIECE_UNICODE = {
-  K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟',
-  k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟'
-};
+function drawVectorPiece(piece, x, y, sq) {
+  const type = piece.toUpperCase();
+  const isWhite = piece === type;
+  const fill = isWhite ? '#ffffff' : '#111827';
+  const stroke = isWhite ? '#0f172a' : '#f8fafc';
+  const detail = isWhite ? '#0f172a' : '#e2e8f0';
+  const scale = sq / 45;
+  const tx = x;
+  const ty = y;
+  let paths = '';
+
+  if (type === 'P') {
+    paths = `<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="${fill}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
+  } else if (type === 'R') {
+    paths = `
+      <g fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/>
+        <path d="M34 14l-3 3H14l-3-3"/>
+        <path d="M31 17v12.5H14V17"/>
+        <path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/>
+        <path d="M11 14h23" fill="none" stroke="${detail}"/>
+      </g>`;
+  } else if (type === 'N') {
+    paths = `
+      <g fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/>
+        <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/>
+        <circle cx="15" cy="15.5" r="1.2" fill="${detail}" stroke="none"/>
+      </g>`;
+  } else if (type === 'B') {
+    paths = `
+      <g fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/>
+        <path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/>
+        <circle cx="22.5" cy="8" r="2.3"/>
+        <path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" fill="none" stroke="${detail}"/>
+      </g>`;
+  } else if (type === 'Q') {
+    paths = `
+      <g fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="12" r="2.2"/><circle cx="14" cy="9" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><circle cx="31" cy="9" r="2.2"/><circle cx="39" cy="12" r="2.2"/>
+        <path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/>
+        <path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/>
+      </g>`;
+  } else if (type === 'K') {
+    paths = `
+      <g fill="${fill}" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22.5 11.63V6M20 8h5" fill="none" stroke="${stroke}" stroke-width="1.8"/>
+        <path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/>
+        <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/>
+        <path d="M11.5 30c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0m-21 3.5c5.5-3 15.5-3 21 0" fill="none" stroke="${detail}"/>
+      </g>`;
+  }
+
+  return `<g transform="translate(${tx}, ${ty}) scale(${scale})">${paths}</g>`;
+}
 
 function renderBoardSVG(board) {
   const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
@@ -113,12 +168,7 @@ function renderBoardSVG(board) {
 
       const piece = board.pieces[coord];
       if (piece) {
-        const isWhite = piece === piece.toUpperCase();
-        const glyph = PIECE_UNICODE[piece];
-        const pFill = isWhite ? '#ffffff' : '#0f172a';
-        const pStroke = isWhite ? '#0f172a' : '#fef3c7';
-        const sWidth = isWhite ? '1.8' : '0.8';
-        cells += `<text x="${x + sq / 2}" y="${y + sq / 2 + 10}" text-anchor="middle" font-size="29" font-family="serif" fill="${pFill}" stroke="${pStroke}" stroke-width="${sWidth}" paint-order="stroke">${glyph}</text>`;
+        cells += drawVectorPiece(piece, x, y, sq);
       }
     }
     cells += `<text x="7" y="${pad + r * sq + 24}" font-size="10" font-weight="700" fill="#94a3b8" font-family="Inter,sans-serif">${rankNum}</text>`;
@@ -162,6 +212,7 @@ function initCoachHiring() {
     experienceLevel: '',
     teachingNote: '',
     countryCode: '+91',
+    customCountryCode: '',
     whatsapp: '',
     email: '',
     answers: {}, // { q1: idx, ... }
@@ -335,7 +386,7 @@ function initCoachHiring() {
           <div class="hire-field-grid">
             <div>
               <label class="hire-field-label" for="h-wa">WhatsApp Number (with country code) *</label>
-              <div style="display:flex;gap:0.5rem;">
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                 <select id="h-cc" class="hire-select" style="width:110px;flex-shrink:0;">
                   <option value="+91" ${state.countryCode === '+91' ? 'selected' : ''}>&#x1F1EE;&#x1F1F3; +91</option>
                   <option value="+1" ${state.countryCode === '+1' ? 'selected' : ''}>&#x1F1FA;&#x1F1F8; +1</option>
@@ -344,7 +395,8 @@ function initCoachHiring() {
                   <option value="+65" ${state.countryCode === '+65' ? 'selected' : ''}>&#x1F1F8;&#x1F1EC; +65</option>
                   <option value="Other" ${state.countryCode === 'Other' ? 'selected' : ''}>Other</option>
                 </select>
-                <input id="h-wa" type="tel" class="hire-input" placeholder="98765 43210" value="${escapeHtml(state.whatsapp)}" />
+                <input id="h-wa" type="tel" class="hire-input" style="flex:1;min-width:140px;" placeholder="98765 43210" value="${escapeHtml(state.whatsapp)}" />
+                <input id="h-custom-cc" type="text" class="hire-input" style="display:${state.countryCode === 'Other' ? 'block' : 'none'};flex-basis:100%;margin-top:0.35rem;border-color:#f59e0b;background:#fffbeb;" placeholder="Enter Exact Country Code (e.g. +60, +49) *" value="${escapeHtml(state.customCountryCode)}" maxlength="12" />
               </div>
             </div>
             <div>
@@ -396,6 +448,8 @@ function initCoachHiring() {
       const passed = score >= PASS_THRESHOLD;
       const firstName = state.fullName.trim().split(' ')[0] || 'Coach';
 
+      const effectiveCode = state.countryCode === 'Other' ? (state.customCountryCode || 'Other') : state.countryCode;
+
       bodyHtml = `
         <div class="hire-step-anim">
           <div class="hire-result-banner ${passed ? 'passed' : 'failed'}">
@@ -409,7 +463,7 @@ function initCoachHiring() {
             </h3>
             <p>
               ${passed
-                ? `You solved <strong>${score} out of 5</strong> coaching &amp; tactical questions cleanly. Your application and exam results have been sent to our Head Coach team — <strong>you will be informed about your interview schedule soon</strong> on WhatsApp (${escapeHtml(state.countryCode)} ${escapeHtml(state.whatsapp)}) and Email.`
+                ? `You solved <strong>${score} out of 5</strong> coaching &amp; tactical questions cleanly. Your application and exam results have been sent to our Head Coach team — <strong>you will be informed about your interview schedule soon</strong> on WhatsApp (${escapeHtml(effectiveCode)} ${escapeHtml(state.whatsapp)}) and Email.`
                 : `You answered <strong>${score} out of 5</strong> correctly (our interview shortlist requires at least <strong>2 / 5</strong>). We genuinely appreciate your time and passion for chess! Your attempt has been recorded, and we encourage you to review the explanations below and reapply once these tactical &amp; endgame concepts click.`}
             </p>
           </div>
@@ -484,6 +538,8 @@ function initCoachHiring() {
     const numRating = parseInt(state.rating, 10);
     const meets1600 = !isNaN(numRating) && numRating >= 1600 ? 'Yes (1600+)' : `Below 1600 (${state.rating})`;
 
+    const effectiveCC = state.countryCode === 'Other' ? state.customCountryCode : state.countryCode;
+
     const payload = {
       _subject: `[Coach Hiring - ${passed ? 'PASSED' : 'FAILED'} (${score}/5)] ${state.fullName} (${state.rating} ${state.platform})`,
       _replyto: state.email,
@@ -502,7 +558,8 @@ function initCoachHiring() {
       'Chess Profile Handle / URL': state.profileHandle,
       'Coaching Experience Level': state.experienceLevel,
       'Coaching / Teaching Response': state.teachingNote,
-      'WhatsApp Number': `${state.countryCode} ${state.whatsapp}`,
+      'Country Code': effectiveCC,
+      'WhatsApp Number': `${effectiveCC} ${state.whatsapp}`,
       'Email': state.email,
       ...examFields,
       'Complete Summary': [
@@ -513,7 +570,7 @@ function initCoachHiring() {
         `RATING: ${state.rating} on ${state.platform} (${state.profileHandle})`,
         `EXPERIENCE: ${state.experienceLevel}`,
         `TEACHING NOTE: ${state.teachingNote}`,
-        `CONTACT: ${state.countryCode} ${state.whatsapp} | ${state.email}`,
+        `CONTACT: ${effectiveCC} ${state.whatsapp} | ${state.email}`,
         '--- EXAM RESPONSES ---',
         ...examLines
       ].join('\n')
@@ -598,11 +655,14 @@ function initCoachHiring() {
       render();
     } else if (state.step === 6) {
       const cc = document.getElementById('h-cc')?.value || '+91';
+      const customCc = document.getElementById('h-custom-cc')?.value.trim() || '';
       const wa = document.getElementById('h-wa')?.value.trim() || '';
       const em = document.getElementById('h-email')?.value.trim() || '';
+      if (cc === 'Other' && customCc.length < 1) return showErr('Please enter your exact country code (e.g., +60, +49).');
       if (wa.replace(/\D/g, '').length < 7) return showErr('Please enter a valid WhatsApp number for interview scheduling.');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return showErr('Please enter a valid email address.');
       state.countryCode = cc;
+      state.customCountryCode = cc === 'Other' ? customCc : '';
       state.whatsapp = wa;
       state.email = em;
       state.step = 7;
@@ -678,6 +738,24 @@ function initCoachHiring() {
         root.querySelectorAll('[data-opt]').forEach(b => b.classList.toggle('selected', b === btn));
       });
     });
+
+    const ccSelect = document.getElementById('h-cc');
+    if (ccSelect) {
+      ccSelect.addEventListener('change', () => {
+        state.countryCode = ccSelect.value;
+        const customInp = document.getElementById('h-custom-cc');
+        if (customInp) {
+          const isOther = ccSelect.value === 'Other';
+          customInp.style.display = isOther ? 'block' : 'none';
+          if (isOther) {
+            customInp.focus({ preventScroll: true });
+          } else {
+            customInp.value = '';
+            state.customCountryCode = '';
+          }
+        }
+      });
+    }
 
     root.querySelectorAll('.hire-input').forEach(inp => {
       inp.addEventListener('keydown', (e) => {
